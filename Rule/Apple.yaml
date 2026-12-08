@@ -1,6 +1,6 @@
+
 payload:
-  # 1. App Store 与商店资源下载直连
-  # 严格按精确子域名放行，不写宽泛 apple.com / itunes.apple.com 后缀
+  # App Store、应用商店及应用下载
   - DOMAIN-SUFFIX,apps.apple.com
   - DOMAIN,itunes.apple.com
   - DOMAIN,iosapps.itunes.apple.com
@@ -16,8 +16,7 @@ payload:
   - DOMAIN-SUFFIX,mzstatic.com
   - DOMAIN-SUFFIX,cdn-apple.com
 
-  # 2. Apple Music 曲库与无损音频流直连
-  # 显式排除归属 Apple TV 策略组的 tv.applemusic.com
+  # Apple Music
   - DOMAIN-SUFFIX,music.apple.com
   - DOMAIN-SUFFIX,blobstore.apple.com
   - DOMAIN,aod.itunes.apple.com
@@ -31,14 +30,28 @@ payload:
   - DOMAIN,radio-services.itunes.apple.com
   - DOMAIN,radio-activity.itunes.apple.com
 
-  # 3. Apple 图书（Books）书城与电子书下载直连
-  # 国区同步走下方云上贵州直连
+  # Apple Books
   - DOMAIN-SUFFIX,books.apple.com
   - DOMAIN,books.itunes.apple.com
   - DOMAIN-SUFFIX,apple-ibooks.cn
 
-  # 5. 中国区云上贵州 iCloud 与国内官网直连
-  # 国际区 icloud.com / apple-cloudkit.com 不碰，留给外层策略组
+  # iCloud 国际区及中国区
+  - DOMAIN-SUFFIX,icloud.com
+  - DOMAIN-SUFFIX,icloud-content.com
+  - DOMAIN-SUFFIX,apple-cloudkit.com
   - DOMAIN-SUFFIX,icloud.com.cn
   - DOMAIN-SUFFIX,icloud-content.com.cn
+
+  # Apple 官方服务及系统连接
   - DOMAIN-SUFFIX,apple.com.cn
+  - DOMAIN-SUFFIX,apple-dns.cn
+  - DOMAIN-SUFFIX,apple-dns.com
+  - DOMAIN-SUFFIX,apple-dns.com.cn
+  - DOMAIN-SUFFIX,apple-mapkit.com
+  - DOMAIN-SUFFIX,cdn-apple-mapkit.com
+  - DOMAIN-SUFFIX,appleiservices.com
+  - DOMAIN,lookup-api.apple.com.edgekey.net
+  - DOMAIN,gsp4-cn.ls.apple.com.edgekey.net
+
+  # TestFlight
+  - DOMAIN-KEYWORD,testflight
