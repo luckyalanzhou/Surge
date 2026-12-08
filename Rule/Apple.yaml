@@ -1,39 +1,44 @@
-# 1. App Store 与商店资源下载直连（严格按精确子域名放行，不写宽泛 apple.com / itunes.apple.com 后缀）
-DOMAIN-SUFFIX,apps.apple.com
-DOMAIN,itunes.apple.com
-DOMAIN,iosapps.itunes.apple.com
-DOMAIN,osxapps.itunes.apple.com
-DOMAIN,pd.itunes.apple.com
-DOMAIN,se-edge.itunes.apple.com
-DOMAIN,se.itunes.apple.com
-DOMAIN,se2.itunes.apple.com
-DOMAIN,apptrailers.itunes.apple.com
-DOMAIN,search.itunes.apple.com
-DOMAIN,su.itunes.apple.com
-DOMAIN,ppq.apple.com
-DOMAIN-SUFFIX,mzstatic.com
-DOMAIN-SUFFIX,cdn-apple.com
+payload:
+  # 1. App Store 与商店资源下载直连
+  # 严格按精确子域名放行，不写宽泛 apple.com / itunes.apple.com 后缀
+  - DOMAIN-SUFFIX,apps.apple.com
+  - DOMAIN,itunes.apple.com
+  - DOMAIN,iosapps.itunes.apple.com
+  - DOMAIN,osxapps.itunes.apple.com
+  - DOMAIN,pd.itunes.apple.com
+  - DOMAIN,se-edge.itunes.apple.com
+  - DOMAIN,se.itunes.apple.com
+  - DOMAIN,se2.itunes.apple.com
+  - DOMAIN,apptrailers.itunes.apple.com
+  - DOMAIN,search.itunes.apple.com
+  - DOMAIN,su.itunes.apple.com
+  - DOMAIN,ppq.apple.com
+  - DOMAIN-SUFFIX,mzstatic.com
+  - DOMAIN-SUFFIX,cdn-apple.com
 
-# 2. Apple Music 曲库与无损音频流直连（显式排除归属 Apple TV 策略组的 tv.applemusic.com）
-DOMAIN-SUFFIX,music.apple.com,DIRECT
-DOMAIN-SUFFIX,blobstore.apple.com
-DOMAIN,aod.itunes.apple.com
-DOMAIN,aod-ssl.itunes.apple.com
-DOMAIN,audio.itunes.apple.com
-DOMAIN,audio-ssl.itunes.apple.com
-DOMAIN,mvod.itunes.apple.com
-DOMAIN,streamingaudio.itunes.apple.com
-DOMAIN,musicstatus.itunes.apple.com
-DOMAIN,radio.itunes.apple.com
-DOMAIN,radio-services.itunes.apple.com
-DOMAIN,radio-activity.itunes.apple.com
+  # 2. Apple Music 曲库与无损音频流直连
+  # 显式排除归属 Apple TV 策略组的 tv.applemusic.com
+  - DOMAIN-SUFFIX,music.apple.com
+  - DOMAIN-SUFFIX,blobstore.apple.com
+  - DOMAIN,aod.itunes.apple.com
+  - DOMAIN,aod-ssl.itunes.apple.com
+  - DOMAIN,audio.itunes.apple.com
+  - DOMAIN,audio-ssl.itunes.apple.com
+  - DOMAIN,mvod.itunes.apple.com
+  - DOMAIN,streamingaudio.itunes.apple.com
+  - DOMAIN,musicstatus.itunes.apple.com
+  - DOMAIN,radio.itunes.apple.com
+  - DOMAIN,radio-services.itunes.apple.com
+  - DOMAIN,radio-activity.itunes.apple.com
 
-# 3. Apple 图书（Books）书城与电子书下载直连（国区同步走下方云上贵州直连）
-DOMAIN-SUFFIX,books.apple.com
-DOMAIN,books.itunes.apple.com
-DOMAIN-SUFFIX,apple-ibooks.cn
+  # 3. Apple 图书（Books）书城与电子书下载直连
+  # 国区同步走下方云上贵州直连
+  - DOMAIN-SUFFIX,books.apple.com
+  - DOMAIN,books.itunes.apple.com
+  - DOMAIN-SUFFIX,apple-ibooks.cn
 
-# 5. 中国区云上贵州 iCloud 与国内官网直连（国际区 icloud.com / apple-cloudkit.com 不碰，留给外层策略组）
-DOMAIN-SUFFIX,icloud.com.cn
-DOMAIN-SUFFIX,icloud-content.com.cn
-DOMAIN-SUFFIX,apple.com.cn
+  # 5. 中国区云上贵州 iCloud 与国内官网直连
+  # 国际区 icloud.com / apple-cloudkit.com 不碰，留给外层策略组
+  - DOMAIN-SUFFIX,icloud.com.cn
+  - DOMAIN-SUFFIX,icloud-content.com.cn
+  - DOMAIN-SUFFIX,apple.com.cn
