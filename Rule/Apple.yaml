@@ -55,3 +55,9 @@ payload:
 
   # TestFlight
   - DOMAIN-KEYWORD,testflight
+
+  # iTunes / App Store 后台
+  - DOMAIN,bag.itunes.apple.com
+
+  # Apple 推送通知 APNs
+  - DOMAIN-SUFFIX,push.apple.com
